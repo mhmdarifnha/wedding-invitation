@@ -1,0 +1,29 @@
+{
+  "groom": "Rintarou",
+  "bride": "Waguri",
+  "short": "R & W",
+
+  "akad": {
+    "date": "MINGGU, 21 JUNI 2026",
+    "time": "08.00 - 10.00 WIB",
+    "venue": "Masjid Raya Baitul Hikmah",
+    "address": "Jl. Melati Raya No. 3, Bekasi Selatan, Kota Bekasi",
+    "maps": "https://maps.google.com"
+  },
+
+  "resepsi": {
+    "date": "MINGGU, 21 JUNI 2026",
+    "time": "11.00 - 16.00 WIB",
+    "venue": "Grand Ballroom Sakura Convention Hall",
+    "address": "Jl. Sudirman Indah No. 12, Bekasi Barat, Kota Bekasi",
+    "maps": "https://maps.google.com"
+  },
+
+  "music": "assets/music/song.mp3",
+
+  "bank": {
+    "card": "BCA",
+    "name": "Rintarou",
+    "number": "1234567890"
+  }
+}

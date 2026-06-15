@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Undangan Pernikahan</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/js/tailwind.js"></script>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body class="bg-cream text-neutral-800 font-sans antialiased">
+    <div
+      id="loading-screen"
+      class="fixed inset-0 z-50 bg-cream flex flex-col justify-center items-center transition-opacity duration-1000"
+    >
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <div
+          class="absolute inset-0 border-4 border-matcha/20 rounded-full animate-ping"
+        ></div>
+        <div
+          class="absolute inset-2 border-4 border-t-matcha border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"
+        ></div>
+        <span id="short" class="font-serif text-2xl text-matcha-dark"></span>
+      </div>
+      <p class="mt-4 text-xs tracking-widest text-matcha-dark/70 uppercase">
+        Memuat Kebahagiaan...
+      </p>
+    </div>
+
+    <div
+      id="leaf-container"
+      class="fixed inset-0 pointer-events-none z-40 hidden"
+    ></div>
+
+    <audio id="bg-music" loop>
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <button
+      id="music-control"
+      class="fixed bottom-6 left-6 z-40 bg-matcha text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hidden hover:bg-matcha-dark transition duration-300"
+    >
+      <i
+        id="music-icon"
+        class="fa-solid fa-compact-disc animate-spin-slow text-lg"
+      ></i>
+    </button>
+
+    <button
+      id="to-top"
+      class="fixed bottom-6 right-6 z-40 bg-white text-matcha border border-matcha/30 w-12 h-12 rounded-full shadow-lg flex items-center justify-center hidden hover:bg-cream transition duration-300"
+    >
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <section
+      id="cover-screen"
+      class="fixed inset-0 z-40 flex flex-col justify-between items-center text-center p-6 bg-cover bg-center transition-transform duration-1000 ease-in-out"
+      style="
+        background-image: url(&quot;https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&quot;);
+      "
+    >
+      <div class="absolute inset-0 bg-black/50 z-0"></div>
+
+      <div class="relative z-10 mt-12 text-white/90">
+        <p class="text-xs uppercase tracking-[0.3em] mb-3">The Wedding Of</p>
+        <h1
+          class="font-serif text-4xl md:text-6xl text-cream font-light couple-name"
+        ></h1>
+      </div>
+
+      <div
+        class="relative z-10 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 max-w-sm w-full text-white my-auto"
+      >
+        <p class="text-xs text-white/80 mb-1">
+          Kepada Yth. Bapak/Ibu/Saudara/i:
+        </p>
+        <h3
+          id="guest-name"
+          class="font-serif text-xl md:text-2xl font-semibold text-cream mb-4"
+        >
+          - Teman teman Tercinta -
+        </h3>
+        <p class="text-[10px] uppercase tracking-wider text-white/70 mb-6">
+          Kami Mengundang Anda Untuk Hadir Di Hari Bahagia Kami
+        </p>
+        <button
+          onclick="openInvitation()"
+          class="bg-matcha text-white font-medium px-6 py-3 rounded-full shadow-lg hover:bg-matcha-dark transition-all duration-300 inline-flex items-center gap-2 text-sm group"
+        >
+          <i
+            class="fa-solid fa-envelope-open transition-transform group-hover:scale-110"
+          ></i>
+          Buka Undangan
+        </button>
+      </div>
+
+      <div class="relative z-10 mb-8 text-white/80 text-sm tracking-widest">
+        <p>21 . 06 . 2026</p>
+      </div>
+    </section>
+
+    <main id="main-content" class="hidden overflow-hidden">
+      <section
+        class="relative min-h-screen flex flex-col justify-end bg-cover bg-center"
+        style="
+          background-image: url(&quot;https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&quot;);
+        "
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-cream via-black/30 to-black/20"
+        ></div>
+
+        <div
+          class="relative z-10 max-w-2xl mx-auto text-center px-4 pb-20"
+          data-aos="fade-up"
+          data-aos-duration="1500"
+        >
+          <p class="text-xs text-white uppercase tracking-[0.4em] mb-4">
+            Maha Suci Allah SWT yang telah menciptakan makhluk-Nya
+            berpasang-pasangan...
+          </p>
+          <h2
+            class="font-serif text-5xl md:text-7xl text-matcha-dark mb-4 drop-shadow couple-name"
+          ></h2>
+          <p class="text-sm font-medium text-neutral-700 tracking-widest">
+            MINGGU, 21 JUNI 2026
+          </p>
+        </div>
+      </section>
+
+      <section class="py-20 px-4 max-w-4xl mx-auto text-center">
+        <div data-aos="fade-up">
+          <p class="font-serif text-xl italic text-matcha-dark mb-8">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </p>
+          <p
+            class="text-sm text-neutral-600 max-w-md mx-auto mb-12 leading-relaxed"
+          >
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang
+            Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-8">
+          <div class="flex flex-col items-center" data-aos="fade-right">
+            <div
+              class="w-44 h-44 rounded-full overflow-hidden border-4 border-white shadow-xl mb-6"
+            >
+              <img
+                src="./assets/images/groom.jpg"
+                alt="Mempelai Pria"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="font-serif text-2xl text-matcha-dark font-bold mb-1">
+              Tsumugi Rintarou
+            </h3>
+            <p class="text-xs text-neutral-500 font-medium mb-3">groom</p>
+            <a href="#" class="text-matcha hover:text-matcha-dark text-sm"
+              ><i class="fa-brands fa-instagram"></i> @rintaro</a
+            >
+          </div>
+
+          <div class="flex flex-col items-center" data-aos="fade-left">
+            <div
+              class="w-44 h-44 rounded-full overflow-hidden border-4 border-white shadow-xl mb-6"
+            >
+              <img
+                src="./assets/images/bride.jpg"
+                alt="Mempelai Wanita"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="font-serif text-2xl text-matcha-dark font-bold mb-1">
+              Kaoruko Waguri
+            </h3>
+            <p class="text-xs text-neutral-500 font-medium mb-3">bride</p>
+            <a href="#" class="text-matcha hover:text-matcha-dark text-sm"
+              ><i class="fa-brands fa-instagram"></i> @waguri</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-matcha text-white py-16 px-4 shadow-inner">
+        <div class="max-w-xl mx-auto text-center" data-aos="zoom-in">
+          <h3 class="font-serif text-2xl mb-8 tracking-wide">
+            Menuju Hari Bahagia
+          </h3>
+          <div class="grid grid-cols-4 gap-2 md:gap-4">
+            <div
+              class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10"
+            >
+              <span
+                id="days"
+                class="block font-serif text-2xl md:text-4xl font-bold"
+                >00</span
+              >
+              <span class="text-[10px] uppercase tracking-wider text-white/70"
+                >Hari</span
+              >
+            </div>
+            <div
+              class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10"
+            >
+              <span
+                id="hours"
+                class="block font-serif text-2xl md:text-4xl font-bold"
+                >00</span
+              >
+              <span class="text-[10px] uppercase tracking-wider text-white/70"
+                >Jam</span
+              >
+            </div>
+            <div
+              class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10"
+            >
+              <span
+                id="minutes"
+                class="block font-serif text-2xl md:text-4xl font-bold"
+                >00</span
+              >
+              <span class="text-[10px] uppercase tracking-wider text-white/70"
+                >Menit</span
+              >
+            </div>
+            <div
+              class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10"
+            >
+              <span
+                id="seconds"
+                class="block font-serif text-2xl md:text-4xl font-bold"
+                >00</span
+              >
+              <span class="text-[10px] uppercase tracking-wider text-white/70"
+                >Detik</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <span
+            class="text-xs font-semibold text-matcha tracking-[0.3em] uppercase block mb-2"
+            >Rangkaian Acara</span
+          >
+          <h2 class="font-serif text-3xl md:text-4xl text-matcha-dark">
+            Waktu & Tempat
+          </h2>
+          <div class="w-12 h-[2px] bg-gold mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <div
+            class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-matcha flex flex-col justify-between"
+            data-aos="fade-right"
+          >
+            <div class="text-center">
+              <div
+                class="w-12 h-12 rounded-full bg-cream flex items-center justify-center mx-auto mb-4 text-matcha-dark text-lg"
+              >
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <h3 class="font-serif text-2xl text-matcha-dark font-bold mb-4">
+                Akad Nikah
+              </h3>
+              <p
+                id="akad-date"
+                class="text-sm font-semibold tracking-wider text-gold mb-2"
+              ></p>
+              <p id="akad-time" class="text-sm text-neutral-600 mb-6"></p>
+              <hr class="border-cream-dark my-4" />
+              <p id="akad-venue" class="font-medium text-neutral-700"></p>
+              <p
+                id="akad-address"
+                class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto"
+              ></p>
+            </div>
+            <div class="text-center mt-8">
+              <a
+                id="akad-maps"
+                target="_blank"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase bg-cream text-matcha-dark px-5 py-2.5 rounded-full hover:bg-matcha hover:text-white transition duration-300"
+              >
+                <i class="fa-solid fa-map-location-dot"></i> Lihat Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-gold flex flex-col justify-between"
+            data-aos="fade-left"
+          >
+            <div class="text-center">
+              <div
+                class="w-12 h-12 rounded-full bg-cream flex items-center justify-center mx-auto mb-4 text-gold text-lg"
+              >
+                <i class="fa-solid fa-champagne-glasses"></i>
+              </div>
+              <h3 class="font-serif text-2xl text-matcha-dark font-bold mb-4">
+                Resepsi
+              </h3>
+              <p
+                id="resepsi-date"
+                class="text-sm font-semibold tracking-wider text-gold mb-2"
+              ></p>
+              <p id="resepsi-time" class="text-sm text-neutral-600 mb-6"></p>
+              <hr class="border-cream-dark my-4" />
+              <p id="resepsi-venue" class="font-medium text-neutral-700"></p>
+              <p
+                id="resepsi-address"
+                class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto"
+              ></p>
+            </div>
+            <div class="text-center mt-8">
+              <a
+                id="resepsi-maps"
+                target="_blank"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase bg-cream text-matcha-dark px-5 py-2.5 rounded-full hover:bg-matcha hover:text-white transition duration-300"
+              >
+                <i class="fa-solid fa-map-location-dot"></i> Lihat Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white/50 py-20 px-4">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-16" data-aos="fade-up">
+            <span
+              class="text-xs font-semibold text-matcha tracking-[0.3em] uppercase block mb-2"
+              >Kisah Kami</span
+            >
+            <h2 class="font-serif text-3xl md:text-4xl text-matcha-dark">
+              Bagaimana Ini Dimulai
+            </h2>
+            <div class="w-12 h-[2px] bg-gold mx-auto mt-3"></div>
+          </div>
+
+          <div
+            class="relative border-l-2 border-matcha/30 ml-4 md:mx-auto md:w-full"
+          >
+            <div
+              class="mb-12 relative pl-8 md:pl-0 md:w-1/2 md:ml-auto md:odd:ml-0 md:odd:mr-auto md:odd:pr-8 md:odd:pl-0 md:odd:text-right"
+            >
+              <div
+                class="absolute -left-[9px] top-1.5 w-4 h-4 bg-matcha rounded-full border-4 border-white shadow md:left-auto md:right-[-9px] md:odd:right-auto md:odd:left-[-9px]"
+              ></div>
+              <div
+                class="bg-white p-5 rounded-2xl shadow-sm"
+                data-aos="fade-up"
+              >
+                <span class="text-xs font-bold text-gold tracking-wider"
+                  >Maret 2026</span
+                >
+                <h4 class="font-serif font-bold text-lg text-matcha-dark mt-1">
+                  Pertama Bertemu
+                </h4>
+                <p class="text-sm text-neutral-600 mt-2">
+                  Rintaro dan Waguri kenalan secara tidak sengaja di sebuah
+                  acara kecil komunitas. Awalnya cuma saling tanya hal sepele,
+                  tapi obrolan lanjut sampai lupa waktu. Ada rasa nyaman yang
+                  muncul tanpa banyak basa-basi.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="mb-12 relative pl-8 md:pl-0 md:w-1/2 md:ml-auto md:even:pl-8 md:even:text-left"
+            >
+              <div
+                class="absolute -left-[9px] top-1.5 w-4 h-4 bg-matcha rounded-full border-4 border-white shadow md:left-[-9px]"
+              ></div>
+              <div
+                class="bg-white p-5 rounded-2xl shadow-sm"
+                data-aos="fade-up"
+              >
+                <span class="text-xs font-bold text-gold tracking-wider"
+                  >Akhir Maret 2026</span
+                >
+                <h4 class="font-serif font-bold text-lg text-matcha-dark mt-1">
+                  Semakin Dekat
+                </h4>
+                <p class="text-sm text-neutral-600 mt-2">
+                  Setelah beberapa kali ketemu lagi, mereka sadar kalau cara
+                  ngobrolnya nyambung. Nggak ribet, nggak dibuat-buat. Lebih
+                  sering ketawa daripada canggung. Dari situ mulai muncul
+                  keputusan buat jalan bareng lebih serius.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="mb-4 relative pl-8 md:pl-0 md:w-1/2 md:ml-auto md:odd:ml-0 md:odd:mr-auto md:odd:pr-8 md:odd:pl-0 md:odd:text-right"
+            >
+              <div
+                class="absolute -left-[9px] top-1.5 w-4 h-4 bg-matcha rounded-full border-4 border-white shadow md:left-auto md:right-[-9px] md:odd:right-auto md:odd:left-[-9px]"
+              ></div>
+              <div
+                class="bg-white p-5 rounded-2xl shadow-sm"
+                data-aos="fade-up"
+              >
+                <span class="text-xs font-bold text-gold tracking-wider"
+                  >Awal April 2026</span
+                >
+                <h4 class="font-serif font-bold text-lg text-matcha-dark mt-1">
+                  Lamaran (Khidbah)
+                </h4>
+                <p class="text-sm text-neutral-600 mt-2">
+                  Tanpa proses panjang, Rintaro merasa yakin. Dia datang menemui
+                  Waguri dan keluarganya. Ngomong langsung, sederhana, nggak
+                  banyak drama. Waguri juga setuju karena merasa tujuannya sama.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <span
+            class="text-xs font-semibold text-matcha tracking-[0.3em] uppercase block mb-2"
+            >Galeri Keindahan</span
+          >
+          <h2 class="font-serif text-3xl md:text-4xl text-matcha-dark">
+            Momen Bahagia Kami
+          </h2>
+          <div class="w-12 h-[2px] bg-gold mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            onclick="openLightbox('./assets/images/memories/1.jpg')"
+          >
+            <img
+              src="./assets/images/memories/1.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 1"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="50"
+            onclick="openLightbox('./assets/images/memories/2.jpg')"
+          >
+            <img
+              src="./assets/images/memories/2.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 2"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openLightbox('./assets/images/memories/3.jpg')"
+          >
+            <img
+              src="./assets/images/memories/3.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 3"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+            onclick="openLightbox('./assets/images/memories/4.jpg')"
+          >
+            <img
+              src="./assets/images/memories/4.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 4"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            onclick="openLightbox('./assets/images/memories/5.jpg')"
+          >
+            <img
+              src="./assets/images/memories/5.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 5"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="50"
+            onclick="openLightbox('./assets/images/memories/6.jpg')"
+          >
+            <img
+              src="./assets/images/memories/6.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 6"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openLightbox('./assets/images/memories/7.jpg')"
+          >
+            <img
+              src="./assets/images/memories/7.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 7"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-xl shadow-sm cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+            onclick="openLightbox('./assets/images/memories/8.jpg')"
+          >
+            <img
+              src="./assets/images/memories/8.jpg"
+              class="w-full h-48 object-cover hover:scale-105 transition duration-500"
+              alt="Galeri 8"
+            />
+          </div>
+        </div>
+
+        <div
+          id="lightbox"
+          class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4"
+          onclick="closeLightbox()"
+        >
+          <button class="absolute top-6 right-6 text-white text-2xl">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <img
+            id="lightbox-img"
+            src=""
+            class="max-w-full max-h-[85vh] rounded shadow-2xl"
+            alt="Enlarged view"
+          />
+        </div>
+      </section>
+
+      <section class="bg-white py-20 px-4">
+        <div
+          class="max-w-md mx-auto bg-cream/50 p-6 md:p-8 rounded-2xl shadow-sm border border-cream-dark"
+        >
+          <div class="text-center mb-8" data-aos="fade-up">
+            <h2 class="font-serif text-3xl text-matcha-dark">
+              Konfirmasi Kehadiran
+            </h2>
+            <p class="text-xs text-neutral-500 mt-2">
+              Mohon konfirmasi kehadiran Anda melalui formulir di bawah ini.
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="space-y-4" data-aos="fade-up">
+            <div>
+              <label
+                class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="rsvp-name"
+                required
+                class="w-full bg-white border border-cream-dark px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-matcha text-neutral-800"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1"
+                >Konfirmasi Kehadiran</label
+              >
+              <select
+                id="rsvp-status"
+                required
+                class="w-full bg-white border border-cream-dark px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-matcha text-neutral-800"
+              >
+                <option value="" disabled selected hidden>
+                  Pilih status kedatangan
+                </option>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1"
+                >Jumlah Tamu</label
+              >
+              <select
+                id="rsvp-guests"
+                required
+                class="w-full bg-white border border-cream-dark px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-matcha text-neutral-800"
+              >
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1"
+                >Ucapan & Doa</label
+              >
+              <textarea
+                id="rsvp-message"
+                rows="4"
+                required
+                class="w-full bg-white border border-cream-dark px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-matcha text-neutral-800"
+                placeholder="Berikan ucapan terbaikmu..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-matcha text-white font-medium py-3 rounded-xl shadow hover:bg-matcha-dark transition duration-300 text-sm"
+            >
+              Kirim Konfirmasi
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="py-20 px-4 max-w-xl mx-auto">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <h3 class="font-serif text-2xl text-matcha-dark">
+            Doa & Ucapan Tamu
+          </h3>
+          <div class="w-12 h-[2px] bg-gold mx-auto mt-2"></div>
+        </div>
+
+        <div
+          id="wishes-container"
+          class="space-y-4 max-h-[400px] overflow-y-auto pr-2"
+          data-aos="fade-up"
+        ></div>
+      </section>
+
+      <section class="bg-cream-dark/30 py-20 px-4">
+        <div class="max-w-md mx-auto text-center">
+          <div class="mb-10" data-aos="fade-up">
+            <span
+              class="text-xs font-semibold text-matcha tracking-[0.3em] uppercase block mb-2"
+              >Kado Digital</span
+            >
+            <h2 class="font-serif text-3xl text-matcha-dark">Amplop Digital</h2>
+            <p class="text-xs text-neutral-500 mt-2">
+              Bagi Anda yang ingin memberikan tanda kasih, dapat mengirimkan
+              melalui dompet digital atau rekening berikut:
+            </p>
+          </div>
+
+          <div class="space-y-6" data-aos="fade-up">
+            <div
+              class="bg-white p-6 rounded-2xl shadow-sm border border-cream-dark relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 w-24 h-24 bg-matcha/5 rounded-bl-full pointer-events-none"
+              ></div>
+              <p
+                class="text-xs font-bold text-matcha tracking-widest uppercase mb-4"
+              >
+                BANK BCA
+              </p>
+              <p
+                id="account-number"
+                class="font-mono text-xl font-bold tracking-wider text-neutral-800 mb-1"
+              ></p>
+              <p id="account-name" class="text-xs text-neutral-500 mb-4"></p>
+              <button
+                onclick="copyAccount('acc-num-1')"
+                class="text-xs bg-cream text-matcha-dark font-semibold px-4 py-2 rounded-full hover:bg-matcha hover:text-white transition duration-300"
+              >
+                <i class="fa-regular fa-copy"></i> Salin No. Rekening
+              </button>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-2xl shadow-sm border border-cream-dark"
+            >
+              <p
+                class="text-xs font-bold text-gold tracking-widest uppercase mb-4"
+              >
+                QRIS
+              </p>
+              <div
+                class="w-40 h-40 bg-neutral-200 mx-auto mb-4 rounded-xl flex items-center justify-center"
+              >
+                <img
+                  src="./assets//images/qris.jpeg"
+                  alt="QRIS"
+                  class="w-36 h-36 object-contain"
+                />
+              </div>
+              <p class="text-xs text-neutral-500">
+                Scan QRIS melalui aplikasi M-Banking atau E-Wallet Anda
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 px-4 text-center bg-matcha text-white relative">
+        <div class="max-w-xl mx-auto" data-aos="zoom-in">
+          <p class="text-xs uppercase tracking-[0.3em] text-cream/80 mb-6">
+            Terima Kasih
+          </p>
+          <p class="text-sm font-light leading-relaxed mb-8 text-cream/90">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi
+            pernikahan kami.
+          </p>
+          <p class="font-serif text-xl italic text-cream mb-12">
+            Wassalamu’alaikum Warahmatullahi Wabarakatuh
+          </p>
+
+          <h2
+            class="font-serif text-4xl text-cream font-light tracking-wide couple-name"
+          ></h2>
+          <div class="w-8 h-[1px] bg-cream/40 mx-auto mt-6"></div>
+          <p class="text-[10px] uppercase tracking-[0.4em] text-cream/60 mt-4">
+            &copy; 2026. All Rights Reserved.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/countdown.js"></script>
+    <script src="./assets/js/music.js"></script>
+    <script src="./assets/js/gallery.js"></script>
+    <script src="./assets/js/rsvp.js"></script>
+    <script src="./assets/js/effects.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+const RSVP_API = "https://script.google.com/macros/s/AKfycbwuIoafTLxXIbe_EGK1MkVJYjqCTn2CNFMzlwxXNb9gw1PSmuAkeyk1vL_62BxK7Q/exec";
